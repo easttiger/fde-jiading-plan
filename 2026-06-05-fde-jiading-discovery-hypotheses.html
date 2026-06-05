@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="驻场实施 · 2026-06-05" />
+  <title>嘉定工厂 YOLO 项目 · 探索 + 假设备忘录</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="fde-plan-style.css" />
+</head>
+<body>
+<div class="main-content">
+<header id="title-block-header">
+<h1 class="title">嘉定工厂 YOLO 项目 · 探索 + 假设备忘录</h1>
+<p class="author">驻场实施 · 2026-06-05</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#嘉定工厂-yolo-项目-探索-假设备忘录"
+id="toc-嘉定工厂-yolo-项目-探索-假设备忘录">嘉定工厂 YOLO 项目 · 探索 +
+假设备忘录</a>
+<ul>
+<li><a href="#写作基础-2-个真实案例的硬数据"
+id="toc-写作基础-2-个真实案例的硬数据">0. 写作基础 · 2
+个真实案例的硬数据</a>
+<ul>
+<li><a href="#案例-a-上海交大-奔驰-rd-india-焊点-yolov8产线已验证"
+id="toc-案例-a-上海交大-奔驰-rd-india-焊点-yolov8产线已验证">案例 A ·
+上海交大 + 奔驰 R&amp;D India · 焊点 YOLOv8（产线已验证）</a></li>
+<li><a href="#案例-b-江苏大学-碳刷本体-传统机器视觉产线交付"
+id="toc-案例-b-江苏大学-碳刷本体-传统机器视觉产线交付">案例 B · 江苏大学
+· 碳刷本体 · 传统机器视觉产线交付</a></li>
+<li><a href="#案例-a-vs-b-vs-本项目-关键差异矩阵"
+id="toc-案例-a-vs-b-vs-本项目-关键差异矩阵">案例 A vs B vs 本项目 ·
+关键差异矩阵</a></li>
+</ul></li>
+<li><a href="#我不知道什么-30-个-w2-现场必须验证的未知点"
+id="toc-我不知道什么-30-个-w2-现场必须验证的未知点">1. 我不知道什么 · 30
+个 W2 现场必须验证的未知点</a>
+<ul>
+<li><a href="#产线-工艺10-条" id="toc-产线-工艺10-条">1.1 产线 /
+工艺（10 条）</a></li>
+<li><a href="#人员-组织10-条" id="toc-人员-组织10-条">1.2 人员 /
+组织（10 条）</a></li>
+<li><a href="#数据-合规10-条" id="toc-数据-合规10-条">1.3 数据 /
+合规（10 条）</a></li>
+</ul></li>
+<li><a href="#个关键假设" id="toc-个关键假设">2. 4 个关键假设</a>
+<ul>
+<li><a href="#h1-节拍假设" id="toc-h1-节拍假设">H1 · 节拍假设</a></li>
+<li><a href="#h2-样本假设" id="toc-h2-样本假设">H2 · 样本假设</a></li>
+<li><a href="#h3-map-假设" id="toc-h3-map-假设">H3 · mAP 假设</a></li>
+<li><a href="#h4-部署假设" id="toc-h4-部署假设">H4 · 部署假设</a></li>
+</ul></li>
+<li><a href="#个走一步看一步的退路" id="toc-个走一步看一步的退路">3. 3
+个走一步看一步的退路</a>
+<ul>
+<li><a href="#退路-a-退到工位级局部检测"
+id="toc-退路-a-退到工位级局部检测">退路 A ·
+退到”工位级局部检测”</a></li>
+<li><a href="#退路-b-退到合成数据-少样本学习"
+id="toc-退路-b-退到合成数据-少样本学习">退路 B · 退到”合成数据 +
+少样本学习”</a></li>
+<li><a href="#退路-c-退到小步快跑-信用票据"
+id="toc-退路-c-退到小步快跑-信用票据">退路 C · 退到”小步快跑 +
+信用票据”</a></li>
+</ul></li>
+<li><a href="#周阶段仅做阶段不做日程" id="toc-周阶段仅做阶段不做日程">4.
+14 周阶段（<strong>仅做阶段，不做日程</strong>）</a></li>
+<li><a href="#v0.2-v1.0-升级路径" id="toc-v0.2-v1.0-升级路径">5. v0.2 →
+v1.0 升级路径</a></li>
+<li><a href="#不写进-v0.2-的内容避免-ai-模板感"
+id="toc-不写进-v0.2-的内容避免-ai-模板感">6. 不写进 v0.2 的内容（避免 AI
+模板感）</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="嘉定工厂-yolo-项目-探索-假设备忘录">嘉定工厂 YOLO 项目 · 探索 +
+假设备忘录</h1>
+<blockquote>
+<p>客户：上海永信东洋炭素（嘉定工厂） · 上海市嘉定区马陆镇育绿路 28 弄 5
+号楼 项目：YOLO 工业视觉检测改造（碳刷/石墨件表面缺陷 · 3 产线 × 5
+缺陷） 文档版本：<strong>v0.2 草稿</strong> · 2026-06-05</p>
+</blockquote>
+<blockquote>
+<p>📌 <strong>DECISION</strong> 本版定位 v0.1 按 14 周排满执行细节（978
+行）已被否决：内容基于想象工厂条件 + AI 模板感太重（“10:30 walk-through,
+13:00 访谈”这种任何工厂项目都通用的小时级时间表）。 v0.2 改为
+<strong>“已知 + 未知 + 假设 + 退路”</strong> 骨架： ①
+<strong>已知</strong>——从 2 个公开可核验的真实案例（焊接 +
+碳刷）能反推什么 ② <strong>未知</strong>——W2 现场必须验证的 30 个点 ③
+<strong>假设</strong>——赌 4 个，错一个退路 A/B/C 客户方看到”这个 FDE
+知道业界已验证过什么、自己还缺什么” → 比”AI 写的排期”靠谱。</p>
+</blockquote>
+<hr />
+<h2 id="写作基础-2-个真实案例的硬数据">0. 写作基础 · 2
+个真实案例的硬数据</h2>
+<blockquote>
+<p>全部来自仓库根
+<code>YOLO在工业质检中的真实案例.html</code>（<strong>4
+重核验渠道</strong>：sjtu.edu.cn / sae.org / IEEE DOI /
+万方学位论文），不含营销稿。</p>
+</blockquote>
+<h3 id="案例-a-上海交大-奔驰-rd-india-焊点-yolov8产线已验证">案例 A ·
+上海交大 + 奔驰 R&amp;D India · 焊点 YOLOv8（产线已验证）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>字段</th>
+<th>数据</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算法</td>
+<td>YOLOv8 粗检测 + 集成学习细分类</td>
+<td>SJTU <em>J. Manuf. Syst.</em> 论文</td>
+</tr>
+<tr>
+<td>产线验证</td>
+<td>“在实际生产线上验证了其有效性”</td>
+<td><a href="https://me.sjtu.edu.cn/tsfx-kjqy/76833.html">sjtu.edu.cn
+官方页</a></td>
+</tr>
+<tr>
+<td>部署范式</td>
+<td>数据采集→处理→分析→报警</td>
+<td>论文原文</td>
+</tr>
+<tr>
+<td>SAE 同行</td>
+<td>Paper 2024-28-0264（Mercedes-Benz R&amp;D India）</td>
+<td><a
+href="https://saemobilus.sae.org/papers/leveraging-welding-spot-quality-control-using-camera-vision-system-2024-28-0264">saemobilus.sae.org</a></td>
+</tr>
+<tr>
+<td>高反光金属</td>
+<td>山东大学 IAMF-YOLO：mAP@0.5 = <strong>91.0%</strong>（NEU-DET）/
+<strong>88.6%</strong>（自建）</td>
+<td><a href="https://doi.org/10.1109/TIM.2025.3548198">IEEE TIM 2025
+DOI: 10.1109/TIM.2025.3548198</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>本项目可借鉴</strong>：YOLOv8 做金属反光件表面小缺陷 → 学术 +
+产线两级已跑通；贵厂黄铜镀金端子<strong>反射环境直接同类</strong>。</p>
+<h3 id="案例-b-江苏大学-碳刷本体-传统机器视觉产线交付">案例 B · 江苏大学
+· 碳刷本体 · 传统机器视觉产线交付</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>数据</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算法</td>
+<td><strong>传统视觉（非 YOLO）</strong></td>
+<td>万方 D01196660 学位论文</td>
+</tr>
+<tr>
+<td>产线速度</td>
+<td><strong>50 只/分钟</strong>（≈ 1.2 秒/件）</td>
+<td>论文原文</td>
+</tr>
+<tr>
+<td>交付状态</td>
+<td>“给一家碳刷行业龙头企业生产线上使用”</td>
+<td>论文原文</td>
+</tr>
+<tr>
+<td>架构</td>
+<td>视觉→PLC→剔除/HMI</td>
+<td>论文原文</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本项目可借鉴的两点</strong>： ①
+碳刷品类<strong>已经做过产线级视觉自动检测</strong>（≠
+纯手工永远不可替代） ② 视觉→PLC→剔除/HMI
+是<strong>成熟工业范式</strong>，我们要做的是把”规则视觉”升级为”YOLO”</p>
+<h3 id="案例-a-vs-b-vs-本项目-关键差异矩阵">案例 A vs B vs 本项目 ·
+关键差异矩阵</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>维度</th>
+<th>A 焊接（产线）</th>
+<th>B 碳刷（产线）</th>
+<th>本项目（嘉定）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检测对象</td>
+<td>焊点</td>
+<td>碳刷本体</td>
+<td><strong>碳刷架总成</strong>（多零件组装件）</td>
+</tr>
+<tr>
+<td>算法</td>
+<td>YOLOv8</td>
+<td>传统视觉</td>
+<td>YOLOv8（<strong>类 A</strong>）</td>
+</tr>
+<tr>
+<td>产线速度</td>
+<td>30-60 秒/件</td>
+<td>1.2 秒/件</td>
+<td><strong>未知</strong>（30 个 W2 验证点之一）</td>
+</tr>
+<tr>
+<td>反射环境</td>
+<td>中等反光</td>
+<td>中等反光</td>
+<td><strong>黄铜镀金 = 高反光</strong>（<strong>类 A
+山东大学</strong>）</td>
+</tr>
+<tr>
+<td>公开案例</td>
+<td>✅ 学术 + 产线</td>
+<td>✅ 学位论文</td>
+<td><strong>❌ 公开渠道无同行案例</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键判断</strong>： - 算法路线 → <strong>类
+A</strong>（YOLOv8 已有产线验证） - 反射环境 → <strong>类 A
+山东大学</strong>（mAP 0.91 量化上限参考） - 检测对象 →
+<strong>无现成案例</strong>（碳刷架总成公开渠道 0 案例） - 产线速度 →
+<strong>无现成案例</strong>（50/min 是本体线，组装件节拍待 W2 验证）</p>
+<hr />
+<h2 id="我不知道什么-30-个-w2-现场必须验证的未知点">1. 我不知道什么 · 30
+个 W2 现场必须验证的未知点</h2>
+<blockquote>
+<p>这 30
+条是<strong>到现场第一天</strong>就要带去问清楚的。哪条问不到，整个 W2
+计划就要调整。</p>
+</blockquote>
+<h3 id="产线-工艺10-条">1.1 产线 / 工艺（10 条）</h3>
+<ol type="1">
+<li>3 条产线各自的节拍（秒/件）？3 条线节拍差异多大？</li>
+<li>5 类缺陷实际占比分布？（大概率不均匀——某 1 类占 60%）</li>
+<li>缺陷集中在哪个工位？3 条产线缺陷分布是否一致？</li>
+<li>光源条件：自然光 / 人工光 / 混合？日间 / 夜间差异？</li>
+<li>相机安装空间（顶部 / 侧面 / 底部），防水防尘等级？</li>
+<li>现有 PLC / MES 接口，能不能拿实时数据？</li>
+<li>客户方”漏检”怎么定义？和”误报”边界？</li>
+<li>客户方”严重程度”分级标准？现在的分级谁定的？</li>
+<li>5 类缺陷每月各有多少张可收集样本？</li>
+<li>复检员日均处理量？复检一次花多少秒？</li>
+</ol>
+<h3 id="人员-组织10-条">1.2 人员 / 组织（10 条）</h3>
+<ol start="11" type="1">
+<li>客户方 PM 实际是谁？决策权多大？（能拍板 PoC 验收标准吗？）</li>
+<li>客户方 IT / OT 主管，对外部系统接入态度？</li>
+<li>复检员团队规模 + 轮班模式（白班 / 夜班 / 倒班）？</li>
+<li>现场有无可用中文 / 英文操作员配合安装？</li>
+<li>客户方”过检率”历史数据，可调取的最早时间？</li>
+<li>客户方历史返工 / 索赔数据，可访问性？</li>
+<li>工厂是否已有其他视觉系统（基线对比）？</li>
+<li>客户方对”AI 误报”的容忍度，财务影响？</li>
+<li>客户方是否愿意给训练数据打标？打标人员时间？</li>
+<li>客户方对模型迭代周期的期望（每周？每月？）</li>
+</ol>
+<h3 id="数据-合规10-条">1.3 数据 / 合规（10 条）</h3>
+<ol start="21" type="1">
+<li>训练数据可保留多久？是否要”阅后即焚”？</li>
+<li>客户方是否要求私有部署？云端推理可否？</li>
+<li>缺陷图像是否包含客户方保密工艺（涉密红线）？</li>
+<li>客户方 IT 部门对推理服务器位置要求（厂内 / IDC）？</li>
+<li>网络条件（厂内网 / 外网 / 带宽）？</li>
+<li>模型权重归属（我方持有？客户持有？共有？）？</li>
+<li>数据出境合规（如涉及跨境，路径？）？</li>
+<li>客户方审计 / 合规部门对 AI 系统的验收标准？</li>
+<li>训练样本是否需要客户方多部门联签（质量 + IT + 法务）？</li>
+<li>算法备案 / 工业 AI 监管要求（地方 / 行业）？</li>
+</ol>
+<hr />
+<h2 id="个关键假设">2. 4 个关键假设</h2>
+<blockquote>
+<p>这 4 条<strong>赌错任何一条，整个 PoC 就要重来</strong>。W2
+现场后用真实数据验证。</p>
+</blockquote>
+<h3 id="h1-节拍假设">H1 · 节拍假设</h3>
+<p>3 条产线节拍在 <strong>5-15 秒/件</strong>，缺陷占比 0.1%-2%。 -
+类比锚点：案例 B 50/min = 1.2s/件（<strong>节拍上限</strong>）；案例 A
+焊接 30-60s/件（<strong>节拍下限</strong>） -
+<strong>如果错了</strong>：节拍 &lt;3 秒（高速线）或 &gt;30
+秒（超低速线），PoC 设计要重来 → 退到退路 A</p>
+<h3 id="h2-样本假设">H2 · 样本假设</h3>
+<p>W4 末可拿到至少 <strong>5000 张/类别</strong>（5 类共 2.5 万张）。 -
+类比锚点：案例 A 焊接公开数据集 5000~20000
+张（<strong>直接参考</strong>） - <strong>如果错了</strong>：某类样本
+&lt;500 张，那一类的准确率天花板就锁死在 80% 左右 → 退到退路 B</p>
+<h3 id="h3-map-假设">H3 · mAP 假设</h3>
+<p>PoC 阶段单模型 mAP@0.5 目标 <strong>≥ 85%</strong>（保守）/ <strong>≥
+90%</strong>（乐观）。 - 类比锚点：IAMF-YOLO NEU-DET 91.0%；自建 88.6% -
+<strong>如果错了</strong>：mAP &lt; 80%，PoC 验收不通过 → 退到退路
+C（延长 PoC + 增 1 轮样本采集）</p>
+<h3 id="h4-部署假设">H4 · 部署假设</h3>
+<p>推理服务器可放客户机房（GPU 服务器 1
+台），模型权重归我方持有、客户持有使用权。 - 类比锚点：案例 A 交大 +
+奔驰 R&amp;D 的部署范式（<strong>视觉→分析→报警</strong>闭环） -
+<strong>如果错了</strong>：客户要求”完全买断 +
+二次开发权”，商务条款要重谈</p>
+<hr />
+<h2 id="个走一步看一步的退路">3. 3 个走一步看一步的退路</h2>
+<blockquote>
+<p>假设崩了就走对应退路。<strong>退路是保时间线，不是保质量</strong>——质量上限会下降，要先和客户方对齐再走。</p>
+</blockquote>
+<h3 id="退路-a-退到工位级局部检测">退路 A · 退到”工位级局部检测”</h3>
+<p><strong>触发</strong>：节拍不达预期（&lt;3 秒或 &gt;30
+秒），整线方案做不下来。
+<strong>做法</strong>：放弃整线连续拍摄，改”关键工位定点拍”。保住 PoC
+时间线。 <strong>代价</strong>：漏检率上限从 1% 抬到
+3%（只覆盖关键工位缺陷，覆盖不到跨工位缺陷）。</p>
+<h3 id="退路-b-退到合成数据-少样本学习">退路 B · 退到”合成数据 +
+少样本学习”</h3>
+<p><strong>触发</strong>：某类缺陷样本不足（&lt;500 张/类）。
+<strong>做法</strong>：用 GAN / 扩散模型合成 + few-shot learning。
+<strong>代价</strong>：合成数据准确率上限比真实数据低
+10-15%，要先和客户方说清楚。</p>
+<h3 id="退路-c-退到小步快跑-信用票据">退路 C · 退到”小步快跑 +
+信用票据”</h3>
+<p><strong>触发</strong>：客户方决策权分散（PM / IT / 质量 /
+财务各管一段），启动会拍不了板。 <strong>做法</strong>：先做单一产线 +
+单一缺陷 PoC，4 周内出可量化结果。 <strong>代价</strong>：扩线时间延后
+4-6 周，但用”4 周小胜”换客户方”信用票据”，后续推进会顺。</p>
+<hr />
+<h2 id="周阶段仅做阶段不做日程">4. 14
+周阶段（<strong>仅做阶段，不做日程</strong>）</h2>
+<blockquote>
+<p>W2 现场验证完 30 个未知点后，再回填 W2-W14
+详细日程。本节只画阶段，不画小时表。</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>周</th>
+<th>阶段</th>
+<th>关键动作</th>
+<th>退出条件（验证假设）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>已完成</td>
+<td>方案 + Dashboard + 真实案例附录</td>
+<td>客户方 PM 启动会签字</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><strong>现场探索</strong></td>
+<td>30 个未知点逐条验证 + 4 个假设 ✅/❌</td>
+<td>假设判定 → 触发对应退路（如有）</td>
+</tr>
+<tr>
+<td>W3-W4</td>
+<td><strong>数据采集</strong></td>
+<td>标注流水线 + 数据集 v1</td>
+<td><strong>H2 验证</strong>（样本量）</td>
+</tr>
+<tr>
+<td>W5-W7</td>
+<td><strong>模型训练</strong></td>
+<td>YOLOv8 训练 + 调参 + mAP 验证</td>
+<td><strong>H3 验证</strong>（mAP 目标）</td>
+</tr>
+<tr>
+<td>W8</td>
+<td><strong>PoC 验收</strong></td>
+<td>单产线试运行 + 客户方签字</td>
+<td>PoC 通过 / 触发退路 C</td>
+</tr>
+<tr>
+<td>W9-W11</td>
+<td><strong>扩线调试</strong></td>
+<td>3 产线全量部署</td>
+<td><strong>H4 验证</strong>（部署模式）</td>
+</tr>
+<tr>
+<td>W12-W13</td>
+<td><strong>试运行</strong></td>
+<td>复检员跟班 + 误报率优化</td>
+<td>误报率达标</td>
+</tr>
+<tr>
+<td>W14</td>
+<td><strong>终验</strong></td>
+<td>客户方验收 + 文档归档</td>
+<td>项目关闭</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="v0.2-v1.0-升级路径">5. v0.2 → v1.0 升级路径</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>版本</th>
+<th>时间</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.2（本版）</td>
+<td>W1 末（2026-06-05）</td>
+<td>客户方 PM 看到”基于 2 个真实案例的迁移 + 30 个 W2 验证点”</td>
+</tr>
+<tr>
+<td>v0.3</td>
+<td>W2 末</td>
+<td>W2 现场后 30 条逐条验证状态，4 个假设 ✅/❌，4 周日程填充</td>
+</tr>
+<tr>
+<td>v0.4</td>
+<td>W4 末</td>
+<td>PoC 验收标准 + 数据集规模定下来，RACI 矩阵冻结</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>W8 末</td>
+<td>PoC 验收后回填实际数据，14 周执行计划展开</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="不写进-v0.2-的内容避免-ai-模板感">6. 不写进 v0.2 的内容（避免 AI
+模板感）</h2>
+<ul>
+<li>❌ “10:30 - 12:00 walk-through，13:00 - 14:30 访谈”
+这种<strong>任何工厂项目都通用</strong>的小时级时间表</li>
+<li>❌ 客户方 PM / 工艺工程师 / IT 主管的”角色卡”（名字都不知道）</li>
+<li>❌ “W2-W14 每日 / 每小时” 14
+周满负荷的甘特图（没有真实数据基础就是纸上谈兵）</li>
+<li>❌ “团队配置表”（人员还没确定，包括我方 CV 工程师是否到位）</li>
+<li>❌ 任何”风险登记册”——风险是基于真实信息评估的，不是凭空列的</li>
+<li>❌ 任何”决策点
+Checklist”——决策是基于真实场景的，不是写文档时拍的脑袋</li>
+</ul>
+<hr />
+<blockquote>
+<p>💡 <strong>NOTE</strong> 本文档 200 行内（含表格），核心价值： ①
+<strong>基于 2 个可核验真实案例</strong>（SJTU 焊接 +
+江苏大学碳刷）做迁移推导 ② <strong>明确 30 个 W2
+现场必须验证的未知点</strong> ③ <strong>明确 4 个关键假设 + 3
+个退路</strong> W2 现场后用真实信息回填 v1.0。</p>
+</blockquote>
+</div>
+
+<script>
+(function() {
+  // === 阅读进度条 ===
+  var bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  document.body.appendChild(bar);
+
+  function updateProgress() {
+    var h = document.documentElement;
+    var scrolled = h.scrollTop || document.body.scrollTop;
+    var total = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
+    var pct = total > 0 ? (scrolled / total) * 100 : 0;
+    bar.style.width = Math.min(Math.max(pct, 0), 100) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // === 主题切换按钮 ===
+  var btn = document.createElement('button');
+  btn.className = 'theme-toggle';
+  btn.type = 'button';
+  document.body.appendChild(btn);
+
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '☀ 浅色' : '☾ 深色';
+    try { localStorage.setItem('doc-theme', t); } catch(e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem('doc-theme'); } catch(e) {}
+  if (saved === 'dark' || saved === 'light') {
+    setTheme(saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    setTheme('dark');
+  } else {
+    btn.textContent = '☾ 深色';
+  }
+
+  btn.addEventListener('click', function() {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var effective = cur || sys;
+    setTheme(effective === 'dark' ? 'light' : 'dark');
+  });
+
+  // === 侧边 TOC：滚动同步高亮 ===
+  var tocLinks = document.querySelectorAll('#TOC a[href^="#"]');
+  if (tocLinks.length) {
+    // 收集所有可跳转的标题元素
+    var headings = [];
+    tocLinks.forEach(function(link) {
+      var id = link.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) headings.push({ id: id, el: el, link: link });
+    });
+
+    function setActive(activeId) {
+      tocLinks.forEach(function(l) { l.classList.remove('active'); });
+      if (activeId) {
+        var item = headings.find(function(h) { return h.id === activeId; });
+        if (item) item.link.classList.add('active');
+      }
+    }
+
+    // IntersectionObserver 监听标题进入视口顶部 1/3
+    var observer = new IntersectionObserver(function(entries) {
+      // 找出当前最靠近顶部的可见 heading
+      var visible = entries
+        .filter(function(e) { return e.isIntersecting; })
+        .sort(function(a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+      if (visible.length) {
+        var id = visible[0].target.id;
+        setActive(id);
+      }
+    }, {
+      rootMargin: '-10% 0px -70% 0px',
+      threshold: 0
+    });
+
+    headings.forEach(function(h) { observer.observe(h.el); });
+
+    // 点击 TOC 链接立即设置 active
+    tocLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        var id = link.getAttribute('href').slice(1);
+        setActive(id);
+      });
+    });
+
+    // 初始：第一个 heading active
+    if (headings.length) setActive(headings[0].id);
+  }
+})();
+</script>
+</body>
+</html>
